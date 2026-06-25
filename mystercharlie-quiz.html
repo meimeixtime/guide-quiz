@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>找到你的方向｜密石特查理 MysterCharlie</title>
+<meta name="description" content="五題意象測驗，找出此刻最適合你的神祕學服務方向。">
+<meta property="og:title" content="找到你的方向｜密石特查理 MysterCharlie">
+<meta property="og:description" content="五題意象測驗，找出此刻最適合你的神祕學服務方向。">
+<meta property="og:image" content="https://mystercharlie.com/assets/charlie-portrait.webp">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:site_name" content="密石特查理 MysterCharlie">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://mystercharlie.com/quiz/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Noto+Serif+TC:wght@300;400&family=Noto+Sans+TC:wght@300;400&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --ink: #13180f;
+  --forest: #1e2b1b;
+  --gold: #c9a96e;
+  --gold-light: #e8d5a8;
+  --gold-dim: rgba(201,169,110,0.4);
+  --parchment: #f0ead8;
+  --cream: #faf7f0;
+  --text-dim: rgba(240,234,216,0.65);
+  --text-faint: rgba(240,234,216,0.35);
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--ink);
+  color: var(--parchment);
+  font-family: 'Noto Sans TC', sans-serif;
+  font-weight: 300;
+  min-height: 100vh;
+  line-height: 1.8;
+}
+
+/* ── NAV ── */
+nav {
+  position: sticky; top: 0; z-index: 100;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 1.1rem 2.5rem;
+  background: rgba(19,24,15,0.92);
+  backdrop-filter: blur(10px);
+  border-bottom: 0.5px solid rgba(201,169,110,0.15);
+}
+.nav-logo {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 17px; letter-spacing: 0.12em;
+  color: var(--gold); text-decoration: none;
+}
+.nav-back {
+  font-size: 12px; color: var(--text-dim);
+  text-decoration: none; letter-spacing: 0.08em;
+}
+.nav-back:hover { color: var(--gold); }
+
+/* ── CANVAS ── */
+.page {
+  max-width: 660px;
+  margin: 0 auto;
+  padding: 4rem 1.5rem 6rem;
+  position: relative;
+}
+
+/* ── STARFIELD ── */
+.starfield {
+  position: fixed; inset: 0; pointer-events: none; z-index: 0;
+  overflow: hidden;
+}
+.starfield::before, .starfield::after {
+  content: '';
+  position: absolute; inset: 0;
+}
+.starfield::before {
+  background-image:
+    radial-gradient(1px 1px at 8%  12%, rgba(240,234,216,0.5) 0%, transparent 100%),
+    radial-gradient(1px 1px at 22% 4%,  rgba(240,234,216,0.3) 0%, transparent 100%),
+    radial-gradient(1px 1px at 38% 18%, rgba(240,234,216,0.4) 0%, transparent 100%),
+    radial-gradient(1px 1px at 54% 7%,  rgba(240,234,216,0.25)0%, transparent 100%),
+    radial-gradient(1px 1px at 71% 14%, rgba(240,234,216,0.4) 0%, transparent 100%),
+    radial-gradient(1px 1px at 85% 3%,  rgba(240,234,216,0.3) 0%, transparent 100%),
+    radial-gradient(1px 1px at 92% 22%, rgba(240,234,216,0.2) 0%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 15% 35%, rgba(201,169,110,0.35) 0%, transparent 100%),
+    radial-gradient(1px 1px at 44% 40%, rgba(240,234,216,0.2) 0%, transparent 100%),
+    radial-gradient(1px 1px at 67% 32%, rgba(240,234,216,0.25)0%, transparent 100%);
+}
+.starfield::after {
+  background-image:
+    radial-gradient(1px 1px at 5%  60%, rgba(240,234,216,0.2) 0%, transparent 100%),
+    radial-gradient(1px 1px at 28% 72%, rgba(240,234,216,0.3) 0%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 50% 65%, rgba(201,169,110,0.3) 0%, transparent 100%),
+    radial-gradient(1px 1px at 73% 78%, rgba(240,234,216,0.25)0%, transparent 100%),
+    radial-gradient(1px 1px at 90% 55%, rgba(240,234,216,0.2) 0%, transparent 100%),
+    radial-gradient(1px 1px at 18% 88%, rgba(240,234,216,0.15)0%, transparent 100%),
+    radial-gradient(1px 1px at 62% 92%, rgba(240,234,216,0.2) 0%, transparent 100%),
+    radial-gradient(1px 1px at 82% 85%, rgba(240,234,216,0.25)0%, transparent 100%);
+}
+
+/* ── INTRO ── */
+#intro { position: relative; z-index: 1; text-align: center; padding: 2rem 0 3.5rem; }
+.intro-symbol {
+  font-size: 32px; color: var(--gold);
+  margin-bottom: 1.5rem;
+  display: block;
+  letter-spacing: 0.3em;
+}
+.intro-label {
+  font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase;
+  color: var(--gold); margin-bottom: 1rem;
+  font-family: 'Noto Sans TC', sans-serif;
+}
+.intro-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(26px, 5vw, 40px);
+  font-weight: 300;
+  color: var(--cream);
+  line-height: 1.3;
+  margin-bottom: 1.5rem;
+}
+.intro-body {
+  font-size: 14px; line-height: 2;
+  color: var(--text-dim);
+  max-width: 440px; margin: 0 auto 2.5rem;
+  font-family: 'Noto Serif TC', serif;
+}
+.intro-divider {
+  display: flex; align-items: center; gap: 1rem;
+  margin: 0 auto 2.5rem; max-width: 300px;
+}
+.intro-divider::before, .intro-divider::after {
+  content: ''; flex: 1;
+  border-top: 0.5px solid rgba(201,169,110,0.25);
+}
+.intro-divider span { color: var(--gold); font-size: 14px; }
+.btn-start {
+  display: inline-block;
+  border: 0.5px solid var(--gold);
+  color: var(--gold);
+  background: rgba(201,169,110,0.08);
+  padding: 0.85rem 2.5rem;
+  border-radius: 999px;
+  font-size: 13px; letter-spacing: 0.12em;
+  font-family: 'Noto Sans TC', sans-serif;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background 0.2s;
+}
+.btn-start:hover { background: rgba(201,169,110,0.18); }
+
+/* ── QUIZ ── */
+#quiz { display: none; position: relative; z-index: 1; }
+
+.prog-wrap {
+  display: flex; gap: 8px; align-items: center;
+  margin-bottom: 2.5rem;
+}
+.prog-dot {
+  width: 7px; height: 7px; border-radius: 50%;
+  background: rgba(201,169,110,0.2);
+  transition: background 0.3s;
+}
+.prog-dot.done { background: var(--gold); }
+.prog-dot.active { background: var(--gold-light); box-shadow: 0 0 0 2px rgba(232,213,168,0.2); }
+.prog-label {
+  margin-left: auto;
+  font-size: 11px; letter-spacing: 0.1em;
+  color: var(--text-faint);
+  font-family: 'Noto Sans TC', sans-serif;
+}
+
+.q-symbol {
+  font-size: 20px; color: var(--gold);
+  margin-bottom: 0.8rem; display: block;
+}
+.q-text {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(17px, 3vw, 22px);
+  font-weight: 300;
+  color: var(--cream);
+  line-height: 1.6;
+  margin-bottom: 2rem;
+}
+
+.options { display: flex; flex-direction: column; gap: 10px; }
+.opt {
+  background: rgba(201,169,110,0.05);
+  border: 0.5px solid rgba(201,169,110,0.2);
+  border-radius: 8px;
+  padding: 0.9rem 1.2rem;
+  cursor: pointer;
+  font-size: 14px;
+  color: rgba(232,213,168,0.85);
+  line-height: 1.7;
+  text-align: left;
+  font-family: 'Noto Serif TC', serif;
+  font-weight: 300;
+  width: 100%;
+  transition: background 0.15s, border-color 0.15s, color 0.15s;
+  position: relative;
+}
+.opt::before {
+  content: '';
+  position: absolute; left: 0; top: 50%; transform: translateY(-50%);
+  width: 2px; height: 0;
+  background: var(--gold);
+  border-radius: 0 1px 1px 0;
+  transition: height 0.2s;
+}
+.opt:hover {
+  background: rgba(201,169,110,0.1);
+  border-color: rgba(201,169,110,0.4);
+  color: var(--parchment);
+}
+.opt.selected {
+  background: rgba(201,169,110,0.12);
+  border-color: rgba(201,169,110,0.6);
+  color: var(--cream);
+}
+.opt.selected::before { height: 60%; }
+
+.nav-row {
+  display: flex; justify-content: space-between; align-items: center;
+  margin-top: 2rem;
+}
+.q-hint { font-size: 12px; color: var(--text-faint); font-family: 'Noto Sans TC', sans-serif; }
+.btn-next {
+  background: transparent;
+  border: 0.5px solid rgba(201,169,110,0.45);
+  color: var(--gold);
+  padding: 0.65rem 1.8rem;
+  border-radius: 999px;
+  cursor: pointer;
+  font-size: 13px; letter-spacing: 0.1em;
+  font-family: 'Noto Sans TC', sans-serif;
+  transition: background 0.15s, border-color 0.15s;
+}
+.btn-next:disabled { opacity: 0.3; cursor: default; }
+.btn-next:not(:disabled):hover {
+  background: rgba(201,169,110,0.1);
+  border-color: var(--gold);
+}
+
+/* ── RESULT ── */
+#result { display: none; position: relative; z-index: 1; }
+
+.result-header { text-align: center; padding: 1rem 0 2.5rem; }
+.result-ornament {
+  font-size: 42px; color: var(--gold);
+  margin-bottom: 1.2rem; display: block;
+  line-height: 1;
+}
+.result-eyebrow {
+  font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase;
+  color: rgba(201,169,110,0.6);
+  margin-bottom: 0.6rem;
+  font-family: 'Noto Sans TC', sans-serif;
+}
+.result-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(20px, 4vw, 30px);
+  font-weight: 300;
+  color: var(--cream);
+  line-height: 1.35;
+}
+
+.result-divider {
+  display: flex; align-items: center; gap: 1rem; margin: 2rem 0;
+}
+.result-divider::before, .result-divider::after {
+  content: ''; flex: 1;
+  border-top: 0.5px solid rgba(201,169,110,0.2);
+}
+.result-divider span { color: rgba(201,169,110,0.4); font-size: 12px; }
+
+.result-body {
+  font-family: 'Noto Serif TC', serif;
+  font-size: 15px; line-height: 2.1;
+  color: rgba(240,234,216,0.78);
+  margin-bottom: 2.5rem;
+}
+
+.result-services-label {
+  font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase;
+  color: rgba(201,169,110,0.55);
+  margin-bottom: 0.9rem;
+  font-family: 'Noto Sans TC', sans-serif;
+}
+.result-tags { margin-bottom: 2.5rem; display: flex; flex-wrap: wrap; gap: 8px; }
+.stag {
+  display: inline-block;
+  border: 0.5px solid rgba(201,169,110,0.38);
+  color: var(--gold);
+  font-size: 12px; letter-spacing: 0.06em;
+  padding: 0.3rem 0.9rem;
+  border-radius: 999px;
+  font-family: 'Noto Sans TC', sans-serif;
+  text-decoration: none;
+  transition: background 0.15s, border-color 0.15s;
+}
+.stag:hover { background: rgba(201,169,110,0.1); border-color: var(--gold); }
+
+.result-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.btn-book {
+  display: inline-block;
+  background: rgba(201,169,110,0.1);
+  border: 0.5px solid var(--gold);
+  color: var(--gold);
+  padding: 0.85rem 2rem;
+  border-radius: 999px;
+  font-size: 13px; letter-spacing: 0.1em;
+  font-family: 'Noto Sans TC', sans-serif;
+  text-decoration: none;
+  transition: background 0.2s;
+}
+.btn-book:hover { background: rgba(201,169,110,0.2); }
+.btn-retry {
+  background: transparent;
+  border: 0.5px solid rgba(201,169,110,0.25);
+  color: rgba(201,169,110,0.55);
+  padding: 0.85rem 1.5rem;
+  border-radius: 999px;
+  font-size: 13px; letter-spacing: 0.08em;
+  font-family: 'Noto Sans TC', sans-serif;
+  cursor: pointer;
+  transition: border-color 0.15s, color 0.15s;
+}
+.btn-retry:hover { border-color: rgba(201,169,110,0.5); color: var(--gold); }
+
+.result-footer {
+  margin-top: 3.5rem;
+  padding-top: 2rem;
+  border-top: 0.5px solid rgba(201,169,110,0.12);
+  text-align: center;
+}
+.result-footer p {
+  font-size: 12px; color: var(--text-faint);
+  font-family: 'Noto Sans TC', sans-serif;
+  margin-bottom: 0.5rem;
+}
+.result-footer a { color: rgba(201,169,110,0.6); text-decoration: none; }
+.result-footer a:hover { color: var(--gold); }
+
+/* ── FOOTER ── */
+footer {
+  position: relative; z-index: 1;
+  text-align: center;
+  padding: 2rem 1.5rem;
+  border-top: 0.5px solid rgba(201,169,110,0.1);
+  font-size: 12px; color: var(--text-faint);
+  font-family: 'Noto Sans TC', sans-serif;
+}
+footer a { color: rgba(201,169,110,0.4); text-decoration: none; margin: 0 0.5rem; }
+footer a:hover { color: var(--gold); }
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="nav-logo" href="https://mystercharlie.com/">MysterCharlie</a>
+  <a class="nav-back" href="https://mystercharlie.com/">← 回到首頁</a>
+</nav>
+
+<div class="starfield"></div>
+
+<main class="page">
+
+  <!-- INTRO -->
+  <section id="intro">
+    <span class="intro-symbol">☽ ✦ ✧</span>
+    <div class="intro-label">MysterCharlie · 方向測驗</div>
+    <h1 class="intro-title">此刻，你需要什麼？</h1>
+    <p class="intro-body">五個意象問題，不需要分析，憑直覺作答。<br>答完之後，你會看到一段話——和此刻最適合你的方向。</p>
+    <div class="intro-divider"><span>✦</span></div>
+    <button class="btn-start" id="startBtn">開始測驗</button>
+  </section>
+
+  <!-- QUIZ -->
+  <section id="quiz">
+    <div class="prog-wrap" id="progWrap"></div>
+    <span class="q-symbol" id="qSymbol"></span>
+    <div class="q-text" id="qText"></div>
+    <div class="options" id="opts"></div>
+    <div class="nav-row">
+      <span class="q-hint">憑直覺選，不用想太多</span>
+      <button class="btn-next" id="nxtBtn" disabled></button>
+    </div>
+  </section>
+
+  <!-- RESULT -->
+  <section id="result">
+    <div class="result-header">
+      <span class="result-ornament" id="rSym"></span>
+      <div class="result-eyebrow">你的此刻方向</div>
+      <h2 class="result-title" id="rTitle"></h2>
+    </div>
+    <div class="result-divider"><span>✦</span></div>
+    <p class="result-body" id="rBody"></p>
+    <div class="result-services-label">建議服務</div>
+    <div class="result-tags" id="rTags"></div>
+    <div class="result-actions">
+      <a class="btn-book" href="https://mystercharlie.com/booking/" id="rBook" target="_blank">預約諮詢 →</a>
+      <button class="btn-retry" id="retryBtn">重新測驗</button>
+    </div>
+    <div class="result-footer">
+      <p>不確定怎麼選？帶著你的問題來就好。</p>
+      <a href="https://mystercharlie.com/faq/">查看常見問題</a> ·
+      <a href="https://mystercharlie.com/#services">瀏覽所有服務</a>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <span>© 2026 MysterCharlie · 密石特查理</span><br>
+  <a href="https://mystercharlie.com/">首頁</a>
+  <a href="https://mystercharlie.com/booking/">預約</a>
+  <a href="https://mystercharlie.com/faq/">QA</a>
+  <a href="https://www.instagram.com/mystercharlie/" target="_blank">Instagram</a>
+</footer>
+
+<script>
+(function(){
+
+var Q_SYMBOLS = ['☽','✦','◎','◈','✧'];
+
+var Qs = [
+  {t:"如果今天你做了一場夢，這場夢的夢境會是：",o:[
+    {t:"是我常走的街道，看起來灰灰暗暗的，但我清楚知道自己在哪裡",s:[2,0,0,1,0]},
+    {t:"似曾相識的住處，雖然安靜地待在裡面，卻覺得有點害怕",s:[1,0,0,2,1]},
+    {t:"閃耀著夢幻與彩虹的國度，想要讓人飛起來",s:[0,0,0,0,2]},
+    {t:"像是第三人稱般看電視的觀眾，但劇情內容簡直胡來",s:[1,1,0,1,0]},
+    {t:"一切都像是曖昧不清的空間，搞不清楚自己在哪裡",s:[0,0,2,2,0]}
+  ]},
+  {t:"夢裡你能使用一個魔法道具，而且到現實也有效，你會希望是：",o:[
+    {t:"可以讓我討厭的事情忘掉的遺忘香水",s:[0,0,0,2,1]},
+    {t:"幫我跳過枯燥乏味時間的加速懷錶",s:[2,0,0,0,0]},
+    {t:"把不想看到的人直接變不見的獨裁者按鈕",s:[0,2,0,0,0]},
+    {t:"能夠帶你走向目標捷徑的指路兔寶寶",s:[2,0,0,0,0]},
+    {t:"讓你的生活突然變得超刺激的鬼椒濃湯",s:[0,0,0,0,2]},
+    {t:"跟我指定的對象牽起緣分的天使望遠鏡",s:[0,2,0,0,0]}
+  ]},
+  {t:"你走進一個房間，裡面有一個人在等你，你們之間的氣氛是：",o:[
+    {t:"我們之間有一條看不見的金色絲線，我不確定該不該靠近",s:[0,2,0,0,1]},
+    {t:"他散發出獨特的吸引力，我說不清楚那是什麼感覺",s:[0,2,0,0,0]},
+    {t:"我想說的話很多，但不知道從哪句開始",s:[1,1,0,0,0]},
+    {t:"那個人根本不知道我在想什麼，也不在乎",s:[1,1,0,1,0]},
+    {t:"其實我寧願那個房間裡沒有人",s:[0,0,0,2,1]},
+    {t:"我幻想著他露出了笑容面對我，實際上我看不見他的表情",s:[0,2,1,0,0]}
+  ]},
+  {t:"如果你遇到一個神祕的老人，他給你以物易物的機會，你會想得到：",o:[
+    {t:"理解自己人生目標的靈魂神諭",s:[0,0,2,0,0]},
+    {t:"隨時都能剖析自己內心的魔咒",s:[0,0,2,0,0]},
+    {t:"能夠藏起全部秘密的陳舊書捲",s:[0,0,0,2,0]},
+    {t:"驅走不幸的光明符印",s:[0,0,0,0,2]}
+  ]},
+  {t:"他請你交出一樣東西，你不能不交，你會選擇交出什麼：",o:[
+    {t:"一樣專屬於你的獨特才華",s:[0,0,2,0,0]},
+    {t:"一段人生最幸福的記憶",s:[0,1,0,2,0]},
+    {t:"一個你仍在努力的夢想",s:[2,0,0,0,1]},
+    {t:"一句你引以為傲的人生格言",s:[1,0,2,0,0]}
+  ]}
+];
+
+var Rs = [
+  {
+    sym:"☽",
+    title:"你需要的，是有人幫你把問題說清楚",
+    body:"你不是沒有方向，你只是站在太多個可能性裡面，不知道先動哪一步。混亂的感覺不是因為你不夠努力，而是現在缺少一個能幫你把局勢拆開的視角。占卜能做的，正是這件事——不是替你做決定，而是讓你第一次清楚看見自己在哪裡。",
+    svcs:["塔羅與占星骰","藥草能量占卜"],
+    links:["塔羅與占星骰","藥草能量占卜"]
+  },
+  {
+    sym:"✦",
+    title:"困住你的，是另一個人——或你和那個人之間的事",
+    body:"你說不清楚那是什麼感覺，但就是有一個人或一段關係一直在你腦子裡轉。不一定是感情，也可能是一段還沒說清楚的連結。你需要的不只是「他怎麼想」的答案，而是有人幫你看見這段關係真正在發生什麼，以及你在裡面的位置。",
+    svcs:["塔羅與占星骰","魔畫顯影占卜"],
+    links:["塔羅與占星骰","魔畫顯影占卜"]
+  },
+  {
+    sym:"◎",
+    title:"你想看懂的，其實是你自己",
+    body:"你問的問題，背後常常有一個更深的問題：我為什麼總是這樣？這不是一個當下事件能回答的事，而是需要從更大的格局來看——你的性格模式、天賦傾向、一再出現的課題。命盤和靈數能做的，是讓你第一次用一個清楚的框架理解自己。",
+    svcs:["本命占星解盤","生命靈數解盤","流年占卜書"],
+    links:["本命占星解盤","生命靈數解盤","流年占卜書"]
+  },
+  {
+    sym:"◈",
+    title:"你的身體已經知道了，只是說不出口",
+    body:"你說不清楚哪裡出了問題，但就是提不起勁、啟動不了，覺得像是有什麼東西壓著。這種狀態不是心態問題——有時候能量場本身就是需要被整理和重新校準的。能量調整做的，是讓那個說不清楚的「卡」，有機會真正被鬆開。",
+    svcs:["靈擺能量調整","IET整合能量","魔畫顯影占卜"],
+    links:["靈擺能量調整","IET整合能量","魔畫顯影占卜"]
+  },
+  {
+    sym:"✧",
+    title:"你想要的，是一個真實存在於生活裡的魔法",
+    body:"不只是想清楚，不只是得到答案——你想要一個可以帶走的東西，一個把願望真實封存起來的儀式，一件讓意圖落地的物件。魔法訂製做的，就是把你想要的方向，用一種具體可見的形式，安靜地釘進現實裡。",
+    svcs:["藥草咒罐訂製","個人天使符印","藥草重生魔盒"],
+    links:["藥草咒罐訂製","個人天使符印","藥草重生魔盒"]
+  }
+];
+
+var cur = 0;
+var ans = Array(Qs.length).fill(null);
+var tot = [0,0,0,0,0];
+
+function renderProg() {
+  var html = '';
+  for (var i = 0; i < Qs.length; i++) {
+    var cls = i < cur ? 'done' : i === cur ? 'active' : '';
+    html += '<div class="prog-dot ' + cls + '"></div>';
+  }
+  html += '<span class="prog-label">' + (cur+1) + ' / ' + Qs.length + '</span>';
+  document.getElementById('progWrap').innerHTML = html;
+}
+
+function renderQ() {
+  var q = Qs[cur];
+  renderProg();
+  document.getElementById('qSymbol').textContent = Q_SYMBOLS[cur];
+  document.getElementById('qText').textContent = q.t;
+
+  var optsEl = document.getElementById('opts');
+  var html = '';
+  for (var i = 0; i < q.o.length; i++) {
+    var sel = ans[cur] === i ? ' selected' : '';
+    html += '<button class="opt' + sel + '" data-i="' + i + '">' + q.o[i].t + '</button>';
+  }
+  optsEl.innerHTML = html;
+
+  var nxt = document.getElementById('nxtBtn');
+  nxt.disabled = (ans[cur] === null);
+  nxt.textContent = cur < Qs.length - 1 ? '下一題 →' : '看結果 →';
+}
+
+function showQuiz() {
+  document.getElementById('intro').style.display = 'none';
+  document.getElementById('quiz').style.display = 'block';
+  renderQ();
+}
+
+function showResult() {
+  var max = Math.max.apply(null, tot);
+  var idx = tot.indexOf(max);
+  var r = Rs[idx];
+
+  document.getElementById('quiz').style.display = 'none';
+  document.getElementById('result').style.display = 'block';
+
+  document.getElementById('rSym').textContent = r.sym;
+  document.getElementById('rTitle').textContent = r.title;
+  document.getElementById('rBody').textContent = r.body;
+
+  var tagsHtml = '';
+  for (var i = 0; i < r.svcs.length; i++) {
+    tagsHtml += '<a class="stag" href="https://mystercharlie.com/booking/?service=' +
+      encodeURIComponent(r.links[i]) + '" target="_blank">' + r.svcs[i] + '</a>';
+  }
+  document.getElementById('rTags').innerHTML = tagsHtml;
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function restart() {
+  cur = 0;
+  ans = Array(Qs.length).fill(null);
+  tot = [0,0,0,0,0];
+  document.getElementById('result').style.display = 'none';
+  document.getElementById('quiz').style.display = 'block';
+  renderQ();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+document.getElementById('startBtn').addEventListener('click', showQuiz);
+document.getElementById('retryBtn').addEventListener('click', restart);
+
+document.getElementById('opts').addEventListener('click', function(e) {
+  var btn = e.target.closest('.opt');
+  if (!btn) return;
+  var i = parseInt(btn.dataset.i);
+  ans[cur] = i;
+  var all = document.querySelectorAll('.opt');
+  for (var j = 0; j < all.length; j++) { all[j].classList.remove('selected'); }
+  btn.classList.add('selected');
+  document.getElementById('nxtBtn').disabled = false;
+});
+
+document.getElementById('nxtBtn').addEventListener('click', function() {
+  if (ans[cur] === null) return;
+  var scores = Qs[cur].o[ans[cur]].s;
+  for (var i = 0; i < scores.length; i++) { tot[i] += scores[i]; }
+  if (cur < Qs.length - 1) {
+    cur++;
+    renderQ();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  } else {
+    showResult();
+  }
+});
+
+})();
+</script>
+</body>
+</html>
